@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Portal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            background-color:#f4f6f9;
+        }
+
+        .card{
+            border:none;
+            border-radius:10px;
+        }
+
+        footer{
+            margin-top:30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <span class="navbar-brand fw-bold">
+            🎓 Student Information Portal
+        </span>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <!-- Heading -->
+    <h2 class="text-center text-primary fw-bold mb-4">
+        Student Records
+    </h2>
+
+    <!-- Dashboard Cards -->
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h5>Total Students</h5>
+                    <h2><%= totalStudents %></h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h5>Average Marks</h5>
+                    <h2><%= averageMarks %></h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h5>Topper Marks</h5>
+                    <h2><%= topperMarks %></h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Add Student Button -->
+    <div class="mb-3">
+        <a href="/add" class="btn btn-success">
+            + Add Student
+        </a>
+    </div>
+
+    <!-- Search Bar -->
+    <form action="/students" method="GET" class="row mb-4">
+        <div class="col-md-10">
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search by Name or Roll Number">
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100">
+                Search
+            </button>
+        </div>
+    </form>
+
+    <!-- Student Table -->
+    <div class="card shadow">
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover table-striped">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Name</th>
+                            <th>Roll No</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Marks</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% students.forEach(student => { %>
+
+                        <tr>
+                            <td><%= student.name %></td>
+                            <td><%= student.rollno %></td>
+                            <td><%= student.email %></td>
+                            <td><%= student.course %></td>
+                            <td><%= student.marks %></td>
+
+                            <td>
+                                <a href="/edit/<%= student._id %>"
+                                   class="btn btn-warning btn-sm">
+                                    Edit
+                                </a>
+
+                                <a href="/delete/<%= student._id %>"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Are you sure you want to delete this student?')">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center p-3">
+    © 2026 Student Information Portal
+</footer>
+
+</body>
+</html>
